@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Hank — Your Personal AI Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a0f1e;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --mid: #1a2235;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--cream); }
+
+  nav a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  nav a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 3rem;
+  }
+
+  .phone-cta {
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .phone-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(201,168,76,0.4);
+    padding-bottom: 0.25rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .phone-number:hover {
+    color: var(--gold-light);
+    border-color: var(--gold-light);
+  }
+
+  .phone-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .free-badge {
+    margin-top: 1rem;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 5rem;
+    opacity: 0.4;
+  }
+
+  /* HOW IT WORKS */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+
+  .step {
+    background: var(--mid);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .step:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-4px);
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: var(--cream);
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.6);
+  }
+
+  /* WHAT HANK KNOWS */
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .topic {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 100px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    transition: background 0.2s;
+  }
+
+  .topic:hover { background: rgba(201,168,76,0.15); }
+
+  /* PRICING */
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .pricing-card {
+    background: var(--mid);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .pricing-card.featured {
+    border-color: var(--gold);
+    position: relative;
+  }
+
+  .featured-tag {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 1rem;
+    border-radius: 100px;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin: 1rem 0 0.25rem;
+  }
+
+  .price-period {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-card h3 {
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .pricing-features {
+    list-style: none;
+    text-align: left;
+    margin-top: 1.5rem;
+  }
+
+  .pricing-features li {
+    font-size: 0.875rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(245,240,232,0.7);
+  }
+
+  .pricing-features li::before {
+    content: '— ';
+    color: var(--gold);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer .logo { display: block; margin-bottom: 0.5rem; }
+
+  .footer-sub {
+    font-size: 0.75rem;
+    opacity: 0.35;
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.5rem; }
+    .section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Ask<span>Hank</span></div>
+  <a href="tel:+13158563314">+1 (315) 856-3314</a>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">No app. No login. Just call.</p>
+  <h1>Your personal AI,<br><em>one call away.</em></h1>
+  <p>Hank answers questions, solves problems, and helps you get things done — instantly, over the phone.</p>
+  <div class="phone-cta">
+    <span class="phone-label">Call Hank now</span>
+    <a class="phone-number" href="tel:+13158563314">+1 (315) 856-3314</a>
+    <div class="free-badge">First 5 minutes free</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section">
+  <p class="section-label">How it works</p>
+  <h2>Simple as making a phone call.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Dial the number</h3>
+      <p>Call +1 (315) 856-3314 from any phone, anywhere. No app download, no account required.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Ask anything</h3>
+      <p>Hank is ready the moment you call. Ask a question, get advice, or talk through a problem.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Get it done</h3>
+      <p>Hank gives you real, useful answers — not runaround. Like a brilliant friend who picks up every time.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section">
+  <p class="section-label">What Hank knows</p>
+  <h2>Ask him anything.</h2>
+  <div class="topics">
+    <div class="topic">Health & wellness</div>
+    <div class="topic">Finance & money</div>
+    <div class="topic">Home improvement</div>
+    <div class="topic">Legal questions</div>
+    <div class="topic">Cooking & recipes</div>
+    <div class="topic">Travel planning</div>
+    <div class="topic">Tech support</div>
+    <div class="topic">Business advice</div>
+    <div class="topic">Sports & fitness</div>
+    <div class="topic">Relationships</div>
+    <div class="topic">Cars & maintenance</div>
+    <div class="topic">And much more</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section">
+  <p class="section-label">Pricing</p>
+  <h2>Straightforward. No surprises.</h2>
+  <div class="pricing-cards">
+    <div class="pricing-card">
+      <h3>Free Trial</h3>
+      <div class="price">$0</div>
+      <div class="price-period">first call</div>
+      <ul class="pricing-features">
+        <li>5 free minutes</li>
+        <li>No credit card required</li>
+        <li>Full access to Hank</li>
+      </ul>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-tag">Most Popular</div>
+      <h3>Monthly</h3>
+      <div class="price">$5</div>
+      <div class="price-period">per month</div>
+      <ul class="pricing-features">
+        <li>Unlimited calls</li>
+        <li>$0.50 / min after included time</li>
+        <li>Priority access</li>
+        <li>Cancel anytime</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo">Ask<span style="color:var(--cream)">Hank</span></span>
+  <p class="footer-sub">A Cachet Capital product &nbsp;·&nbsp; +1 (315) 856-3314</p>
+</footer>
+
+</body>
+</html>
